@@ -1,7 +1,7 @@
 return {
 	"ThePrimeagen/harpoon",
 	branch = "harpoon2",
-	depedencies = { "nvim-lua/plenary.nvim", "nvim-lua/telescope.nvim" },
+	dependencies = { "nvim-lua/plenary.nvim", "nvim-lua/telescope.nvim" },
 	config = function()
 		local harpoon = require("harpoon")
 		harpoon:setup()
