@@ -10,7 +10,12 @@ if not vim.loop.fs_stat(lazypath) then
 	})
 end
 vim.opt.rtp:prepend(lazypath)
+vim.g.copilot_node_command = '~/.nvm/versions/node/v22.16.0/bin/node'
+vim.g.copilot_settings = { selectedCompletionModel = 'gpt-41-copilot' }
 
-local opts = {}
 require("vim-options")
-require("lazy").setup("plugins")
+
+if not vim.g.vscode then
+  local opts = {}
+  require("lazy").setup("plugins")
+end

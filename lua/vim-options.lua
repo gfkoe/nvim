@@ -1,19 +1,28 @@
 vim.opt.guicursor = ""
 
 vim.cmd("set expandtab")
-vim.cmd("set tabstop=4")
-vim.cmd("set softtabstop=4")
-vim.cmd("set shiftwidth=4")
+vim.cmd("set tabstop=2")
+vim.cmd("set softtabstop=2")
+vim.cmd("set shiftwidth=2")
 vim.cmd("set number")
 vim.cmd("set smartindent")
 
 vim.api.nvim_create_autocmd("FileType", {
-	pattern = { "lua", "python", "go", "java" },
-	callback = function()
-		vim.cmd("setlocal tabstop=4")
-		vim.cmd("setlocal softtabstop=4")
-		vim.cmd("setlocal shiftwidth=4")
-	end,
+    pattern = { "lua", "python", "go", "java" },
+    callback = function()
+        vim.cmd("setlocal tabstop=4")
+        vim.cmd("setlocal softtabstop=4")
+        vim.cmd("setlocal shiftwidth=4")
+    end,
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "cs",
+  callback = function()
+    vim.opt_local.expandtab = false
+    vim.opt_local.shiftwidth = 2
+    vim.opt_local.tabstop = 2
+  end,
 })
 
 vim.g.mapleader = " "
@@ -22,7 +31,9 @@ vim.cmd("filetype indent on")
 vim.cmd("set number")
 vim.cmd("set relativenumber")
 vim.cmd("set guicursor=i:block")
-vim.cmd("lua vim.diagnostic.open_float()")
+if not vim.g.vscode then
+  vim.cmd("lua vim.diagnostic.open_float()")
+end
 
 vim.opt.hlsearch = false
 vim.opt.incsearch = true
@@ -34,16 +45,14 @@ vim.opt.signcolumn = "yes"
 vim.opt.colorcolumn = "80"
 
 vim.api.nvim_create_autocmd("TextYankPost", {
-	desc = "Highlight when yanking (copying) text",
-	group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
-	callback = function()
-		vim.highlight.on_yank()
-	end,
+    desc = "Highlight when yanking (copying) text",
+    group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
+    callback = function()
+        vim.highlight.on_yank()
+    end,
 })
 
 --primeagen stuff--
-vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
-
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
 
@@ -60,17 +69,26 @@ vim.keymap.set("n", "<leader>Y", [["+Y]])
 vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]])
 
 vim.keymap.set("n", "Q", "<nop>")
-vim.keymap.set("n", "<C-f>", "<cmd>silent !tmux neww tmux-sessionizer<CR>")
-vim.keymap.set("n", "<leader>f", vim.lsp.buf.format)
 
-vim.keymap.set("n", "<C-k>", "<cmd>cnext<CR>zz")
-vim.keymap.set("n", "<C-j>", "<cmd>cprev<CR>zz")
-vim.keymap.set("n", "<leader>k", "<cmd>lnext<CR>zz")
-vim.keymap.set("n", "<leader>j", "<cmd>lprev<CR>zz")
+if not vim.g.vscode then
+  vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
+  vim.keymap.set("n", "<C-f>", "<cmd>silent !tmux new tmux-sessionizer<CR>")
+  vim.keymap.set("n", "<leader>f", vim.lsp.buf.format)
 
-vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, { desc = "Go to previous [D]iagnostic message" })
-vim.keymap.set("n", "]d", vim.diagnostic.goto_next, { desc = "Go to next [D]iagnostic message" })
+  vim.keymap.set("n", "<C-k>", "<cmd>cnext<CR>zz")
+  vim.keymap.set("n", "<C-j>", "<cmd>cprev<CR>zz")
+  vim.keymap.set("n", "<leader>k", "<cmd>lnext<CR>zz")
+  vim.keymap.set("n", "<leader>j", "<cmd>lprev<CR>zz")
 
-vim.keymap.set("n", "<leader><leader>", function()
-	vim.cmd("so")
-end)
+  vim.keymap.set("n", "[d", function()
+    vim.diagnostic.jump({ count = 1, float = true })
+  end)
+
+  vim.keymap.set("n", "]d", function()
+    vim.diagnostic.jump({ count = -1, float = true })
+  end)
+
+  vim.keymap.set("n", "<leader><leader>", function()
+      vim.cmd("so")
+  end)
+end
